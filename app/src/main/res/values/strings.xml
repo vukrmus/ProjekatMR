@@ -1,0 +1,115 @@
+<resources>
+    <string name="app_name">Zdrava</string>
+
+    <string-array name="activities">
+        <item>Trčanje</item>
+        <item>Hodanje</item>
+        <item>Planinarenje</item>
+        <item>Biciklizam</item>
+        <item>Plivanje</item>
+        <item>Dizanje tegova</item>
+        <item>Tenis</item>
+        <item>Padel</item>
+        <item>Košarka</item>
+        <item>Fudbal</item>
+        <item>Odbojka</item>
+        <item>Squash</item>
+        <item>Stoni tenis</item>
+        <item>Skijanje</item>
+        <item>Istezanje</item>
+        <item>Ostalo</item>
+    </string-array>
+
+    <!-- Navigation -->
+    <string name="nav_home">Početna</string>
+    <string name="nav_tracking">Trening</string>
+    <string name="nav_settings">Podešavanja</string>
+    <string name="nav_stats">Statistika</string>
+
+    <!-- Home -->
+    <string name="home_welcome">Dobrodošli!</string>
+    <string name="home_subtitle">Danas je novi dan za trening!</string>
+    <string name="home_today_label">Današnji trening</string>
+    <string name="home_no_workout">Nema zakazanih treninga</string>
+    <string name="home_start_workout">Započni trening</string>
+    <string name="home_daily_goal">Dnevni cilj</string>
+    <string name="home_week_label">Ove nedelje</string>
+    <string name="home_history_title">Istorija aktivnosti</string>
+    <string name="filter_all">Sve</string>
+    <string name="filter_type_label">Tip</string>
+    <string name="sort_label">Sortiraj</string>
+    <string name="sort_date_desc">Datum (novije)</string>
+    <string name="sort_date_asc">Datum (starije)</string>
+    <string name="sort_duration_desc">Trajanje (duže)</string>
+    <string name="sort_duration_asc">Trajanje (kraće)</string>
+
+    <!-- Tracking -->
+    <string name="tracking_title">Praćenje treninga</string>
+    <string name="tracking_choose_activity">Izaberi aktivnost</string>
+    <string name="tracking_ready">Spremno</string>
+    <string name="tracking_in_progress">Trening je u toku&#8230;</string>
+    <string name="tracking_paused">Trening pauziran</string>
+    <string name="tracking_pause">Pauza</string>
+    <string name="tracking_stop">Prekini</string>
+    <string name="tracking_resume">Nastavi</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Podešavanja</string>
+    <string name="settings_personal_info">Lični podaci</string>
+    <string name="settings_name">Ime</string>
+    <string name="settings_surname">Prezime</string>
+    <string name="settings_physical">Fizički parametri</string>
+    <string name="settings_height">Visina (cm)</string>
+    <string name="settings_weight">Težina (kg)</string>
+    <string name="settings_gender">Pol</string>
+    <string name="settings_male">Muško</string>
+    <string name="settings_female">Žensko</string>
+    <string name="settings_goals">Ciljevi</string>
+    <string name="settings_daily_goal">Dnevni cilj (minuti)</string>
+    <string name="settings_display">Prikaz</string>
+    <string name="settings_language">Jezik / Language</string>
+    <string name="settings_unit">Jedinica za udaljenost</string>
+    <string name="settings_save">Sačuvaj podešavanja</string>
+    <string name="settings_saved_toast">Podešavanja sačuvana</string>
+    <string name="settings_about">O aplikaciji</string>
+    <string name="settings_version">Zdrava v1.0</string>
+    <string name="srpski">Srpski</string>
+    <string name="english">English</string>
+
+    <!-- Detail -->
+    <string name="detail_title">Detalji aktivnosti</string>
+    <string name="detail_duration_label">Trajanje</string>
+    <string name="detail_route_label">Ruta</string>
+    <string name="detail_map_label">Mapa rute</string>
+    <string name="detail_start_label">Vreme početka</string>
+    <string name="detail_end_label">Vreme završetka</string>
+    <string name="detail_description_label">Opis</string>
+    <string name="detail_back_desc">Nazad</string>
+
+    <!-- Save dialog -->
+    <string name="save_title">Sačuvaj aktivnost</string>
+    <string name="save_name_hint">Naziv</string>
+    <string name="save_description_hint">Opis</string>
+    <string name="save_button">Sačuvaj</string>
+    <string name="discard_button">Odbaci</string>
+    <string name="gps_waiting">Čekam GPS signal&#8230;</string>
+    <string name="gps_no_signal">Nema GPS signala</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistika</string>
+    <string name="stats_daily_chart">Dnevne aktivnosti (7 dana)</string>
+    <string name="stats_top_types">Najčešće aktivnosti</string>
+    <string name="stats_minutes">min</string>
+    <string name="stats_no_data">Nema podataka za prikaz</string>
+    <string name="stats_grid_title">28-dnevni pregled</string>
+    <string name="stats_legend_no_activity">Bez aktivnosti</string>
+    <string name="stats_legend_below_goal">Ispod cilja</string>
+    <string name="stats_legend_goal_met">Cilj ispunjen</string>
+
+    <!-- Notifications -->
+    <string name="notif_welcome_title">Dobrodošli u Zdrava!</string>
+    <string name="notif_welcome_body_with_last">Vaš posljednji trening je bio prije %s. Da li ste spremni za novi trening?</string>
+    <string name="notif_welcome_body_no_last">Još niste zabilježili nijedan trening. Vrijeme je da počnete!</string>
+    <string name="notif_inactivity_title">Zaboravili ste na trening?</string>
+    <string name="notif_inactivity_body">Niste bili aktivni duže od 48 sati. Vrijeme je za pokret!</string>
+</resources>
