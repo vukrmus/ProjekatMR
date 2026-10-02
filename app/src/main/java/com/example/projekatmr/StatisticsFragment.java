@@ -137,7 +137,7 @@ public class StatisticsFragment extends Fragment {
         BarDataSet dataSet = new BarDataSet(entries, getString(R.string.stats_daily_chart));
         dataSet.setColor(primaryColor);
         dataSet.setValueTextSize(10f);
-        dataSet.setValueTextColor(Color.DKGRAY);
+        dataSet.setValueTextColor(getThemedTextColor());
         dataSet.setDrawValues(true);
 
         BarData data = new BarData(dataSet);
@@ -162,11 +162,13 @@ public class StatisticsFragment extends Fragment {
         xAxis.setDrawAxisLine(true);
         xAxis.setTypeface(Typeface.DEFAULT_BOLD);
         xAxis.setTextSize(11f);
+        xAxis.setTextColor(getThemedTextColor());
 
         YAxis leftAxis = dailyBarChart.getAxisLeft();
         leftAxis.setDrawGridLines(true);
         leftAxis.setGridColor(Color.LTGRAY);
         leftAxis.setAxisMinimum(0f);
+        leftAxis.setTextColor(getThemedTextColor());
         leftAxis.setValueFormatter(new ValueFormatter() {
             @Override
             public String getAxisLabel(float value, AxisBase axis) {
@@ -194,7 +196,7 @@ public class StatisticsFragment extends Fragment {
         BarDataSet dataSet = new BarDataSet(entries, getString(R.string.stats_top_types));
         dataSet.setColor(primaryColor);
         dataSet.setValueTextSize(12f);
-        dataSet.setValueTextColor(Color.DKGRAY);
+        dataSet.setValueTextColor(getThemedTextColor());
         dataSet.setDrawValues(true);
 
         BarData data = new BarData(dataSet);
@@ -219,11 +221,13 @@ public class StatisticsFragment extends Fragment {
         xAxis.setDrawAxisLine(true);
         xAxis.setTypeface(Typeface.DEFAULT_BOLD);
         xAxis.setTextSize(11f);
+        xAxis.setTextColor(getThemedTextColor());
 
         YAxis leftAxis = topTypesBarChart.getAxisLeft();
         leftAxis.setDrawGridLines(true);
         leftAxis.setGridColor(Color.LTGRAY);
         leftAxis.setAxisMinimum(0f);
+        leftAxis.setTextColor(getThemedTextColor());
         leftAxis.setDrawAxisLine(false);
 
         topTypesBarChart.getAxisRight().setEnabled(false);
@@ -240,6 +244,17 @@ public class StatisticsFragment extends Fragment {
             return color;
         }
         return Color.parseColor("#8BC34A");
+    }
+
+    private int getThemedTextColor() {
+        if (getActivity() != null) {
+            int[] attrs = {android.R.attr.textColorPrimary};
+            TypedArray ta = getActivity().obtainStyledAttributes(attrs);
+            int color = ta.getColor(0, Color.BLACK);
+            ta.recycle();
+            return color;
+        }
+        return Color.BLACK;
     }
 
     private void setup28DayGrid(List<DailyStatEntry> stats, long dailyGoalMillis, long todayUtcMidnight) {
