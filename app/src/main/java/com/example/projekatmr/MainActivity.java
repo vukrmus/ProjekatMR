@@ -23,6 +23,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static boolean welcomeShown = false;
     private BottomNavigationView bottomNav;
+    private boolean navLocked = false;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -58,6 +59,9 @@ public class MainActivity extends AppCompatActivity {
 
         bottomNav = findViewById(R.id.bottom_navigation);
         bottomNav.setOnItemSelectedListener(item -> {
+            if (navLocked) {
+                return false;
+            }
             Fragment selectedFragment;
             int id = item.getItemId();
             if (id == R.id.nav_home) {
@@ -116,6 +120,12 @@ public class MainActivity extends AppCompatActivity {
 
     public void switchToTracking() {
         bottomNav.setSelectedItemId(R.id.nav_tracking);
+    }
+
+    public void setBottomNavEnabled(boolean enabled) {
+        navLocked = !enabled;
+        bottomNav.setEnabled(enabled);
+        bottomNav.setItemActiveIndicatorEnabled(enabled);
     }
 
     public void showActivityDetail(ActivityRecord record) {

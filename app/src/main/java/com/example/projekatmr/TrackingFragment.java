@@ -204,6 +204,10 @@ public class TrackingFragment extends Fragment {
         activityDropdown.setEnabled(false);
         timerHandler.postDelayed(timerRunnable, 0);
 
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).setBottomNavEnabled(false);
+        }
+
         if (hasGps) {
             startGpsUpdates();
         } else {
@@ -426,6 +430,10 @@ public class TrackingFragment extends Fragment {
         updateUI();
         statusText.setText("Spremno");
         hideMap();
+
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).setBottomNavEnabled(true);
+        }
     }
 
     private void updateStats() {
@@ -496,6 +504,9 @@ public class TrackingFragment extends Fragment {
         }
         if (trackingMap != null) {
             trackingMap.onDetach();
+        }
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).setBottomNavEnabled(true);
         }
     }
 }
