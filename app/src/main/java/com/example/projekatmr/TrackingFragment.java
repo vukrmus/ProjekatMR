@@ -8,7 +8,6 @@ import android.location.Location;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.preference.PreferenceManager;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -36,7 +35,6 @@ import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.osmdroid.config.Configuration;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.Marker;
@@ -84,10 +82,6 @@ public class TrackingFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        org.osmdroid.config.Configuration.getInstance().load(
-                getActivity().getApplicationContext(),
-                PreferenceManager.getDefaultSharedPreferences(getActivity().getApplicationContext()));
-        org.osmdroid.config.Configuration.getInstance().setUserAgentValue("Zdrava/1.0");
     }
 
     private static class RoutePoint {
@@ -149,7 +143,7 @@ public class TrackingFragment extends Fragment {
 
         mapCard = view.findViewById(R.id.map_card);
         trackingMap = view.findViewById(R.id.tracking_map);
-        trackingMap.setTileSource(org.osmdroid.tileprovider.tilesource.TileSourceFactory.MAPNIK);
+        trackingMap.setTileSource(MapUtils.getOsmStandard());
         trackingMap.setUseDataConnection(true);
         trackingMap.setMultiTouchControls(true);
         trackingMap.getController().setZoom(17.0);

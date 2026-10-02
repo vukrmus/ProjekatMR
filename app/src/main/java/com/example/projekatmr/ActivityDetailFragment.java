@@ -1,9 +1,7 @@
 package com.example.projekatmr;
 
-import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.preference.PreferenceManager;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -20,8 +18,6 @@ import com.google.android.material.snackbar.Snackbar;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.osmdroid.config.Configuration;
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.Marker;
@@ -48,10 +44,6 @@ public class ActivityDetailFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Context appCtx = getActivity().getApplicationContext();
-        Configuration.getInstance().load(appCtx,
-                PreferenceManager.getDefaultSharedPreferences(appCtx));
-        Configuration.getInstance().setUserAgentValue("Zdrava/1.0");
     }
 
     @Nullable
@@ -149,7 +141,7 @@ public class ActivityDetailFragment extends Fragment {
 
         String routeJson = record.getRouteJson();
         if (routeJson != null && !routeJson.isEmpty()) {
-            mapView.setTileSource(TileSourceFactory.MAPNIK);
+            mapView.setTileSource(MapUtils.getOsmStandard());
             mapView.setMultiTouchControls(true);
             android.app.Activity act = getActivity();
             new Thread(() -> loadRoute(mapView, routeJson, act)).start();

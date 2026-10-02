@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.projekatmr"
+        applicationId = "hr.zdrava.fitness"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
